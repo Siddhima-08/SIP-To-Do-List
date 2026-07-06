@@ -1,0 +1,144 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:lightblue;
+}
+
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:40px 0;
+}
+
+.todo-grid{
+    width:700px;
+    background:rgb(108, 189, 217);
+    border:1px solid black;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+h1{
+    margin-bottom:20px;
+    color:#334155;
+}
+
+.todo{
+    display:grid;
+    grid-template-columns:3fr 1fr auto;
+    gap:20px;
+    align-items:center;
+    background:rgb(190, 236, 251);
+    border:1px solid #dbe8f1;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:15px;
+}
+
+#task{
+    font-size:20px;
+    margin-top:5px;
+}
+
+.date{
+    color:#777;
+    font-size:14px;
+}
+
+.tid{
+    font-weight:bold;
+    color:#475569;
+}
+
+#checkbox{
+    width:25px;
+    height:25px;
+}
+
+.priority{
+    width:100px;
+    text-align:center;
+    padding:8px;
+    border-radius:20px;
+    color:#fff;
+    font-weight:bold;
+}
+
+.priority.high{
+    background:#ef4444;
+}
+
+.priority.moderate{
+    background:#f59e0b;
+}
+
+.priority.low{
+    background:#22c55e;
+}
+
+.optb{
+    display:flex;
+    gap:10px;
+}
+
+button{
+    padding:10px 14px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    background:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#eef5fb;
+}
+
+button i{
+    font-size:18px;
+}
+
+#formarea{
+    display:grid;
+    grid-template-columns:3fr 1fr auto;
+    gap:15px;
+    margin-top:25px;
+}
+
+#addtask,
+#prio{
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    font-size:16px;
+}
+
+#addtask:focus,
+#prio:focus{
+    outline:none;
+    border-color:#7c9ccf;
+}
+
+.edit-form{
+    display:grid;
+    grid-template-columns:2fr auto;
+    gap:10px;
+    margin-top:10px;
+}
+
+.edit-form.hidden{
+    display:none;
+}
+
+.edit-form input{
+    padding:10px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+}

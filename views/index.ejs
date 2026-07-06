@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="todo-grid">
+
+        <h1>Today's List!</h1>
+
+        <% tasks.forEach(data => { %>
+
+        <div class="todo">
+
+            <div class="opta">
+
+                <p class="tid"><%= data.tid %></p>
+
+                <input type="checkbox" id="checkbox">
+
+                <p id="task"><%= data.task %></p>
+
+                <form action="/<%= data.tid %>?_method=PUT" method="POST" class="edit-form hidden">
+
+                    <input
+                        type="text"
+                        name="task"
+                        value="<%= data.task %>"
+                    >
+
+                    <button type="submit">
+                        <i class="bi bi-check-lg"></i>
+                    </button>
+
+                </form>
+
+                <p class="date"><%= data.date %></p>
+
+            </div>
+
+            <p class="priority <%= data.priority.toLowerCase() %>">
+                <%= data.priority %>
+            </p>
+
+            <div class="optb">
+
+                <button type="button" class="edit">
+                    <i class="bi bi-pencil"></i>
+                </button>
+
+                <form action="/<%= data.tid %>?_method=DELETE" method="POST">
+
+                    <button type="submit">
+                        <i class="bi bi-trash3"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <% }) %>
+
+        <form action="/addtask" method="POST" id="formarea">
+
+            <input
+                type="text"
+                name="newtask"
+                id="addtask"
+                placeholder="Start a new task..."
+                required
+            >
+
+            <select name="priority" id="prio">
+
+                <option value="High">High</option>
+
+                <option value="Moderate">Moderate</option>
+
+                <option value="Low">Low</option>
+
+            </select>
+
+            <button type="submit">
+                <i class="bi bi-plus-lg"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="/script.js"></script>
+
+</body>
+</html>
