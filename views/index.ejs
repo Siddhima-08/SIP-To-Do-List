@@ -7,7 +7,8 @@
 
     <link rel="stylesheet" href="/style.css">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 </head>
 <body>
 
@@ -17,25 +18,53 @@
 
         <h1>Today's List!</h1>
 
-        <% tasks.forEach(data => { %>
+        <% tasks.forEach((data, index) => { %>
 
         <div class="todo">
 
             <div class="opta">
 
-                <p class="tid"><%= data.tid %></p>
+                <p class="tid"><%= index + 1 %></p>
 
-                <input type="checkbox" id="checkbox">
+                <input
+                    type="checkbox"
+                    class="checkbox"
+                    <%= data.completed ? "checked" : "" %>
+                >
 
                 <p id="task"><%= data.task %></p>
 
-                <form action="/<%= data.tid %>?_method=PUT" method="POST" class="edit-form hidden">
+                <form
+                    action="/<%= data._id %>?_method=PUT"
+                    method="POST"
+                    class="edit-form hidden"
+                >
 
                     <input
                         type="text"
                         name="task"
                         value="<%= data.task %>"
+                        required
                     >
+
+                    <select name="priority">
+
+                        <option value="High"
+                        <%= data.priority === "High" ? "selected" : "" %>>
+                            High
+                        </option>
+
+                        <option value="Moderate"
+                        <%= data.priority === "Moderate" ? "selected" : "" %>>
+                            Moderate
+                        </option>
+
+                        <option value="Low"
+                        <%= data.priority === "Low" ? "selected" : "" %>>
+                            Low
+                        </option>
+
+                    </select>
 
                     <button type="submit">
                         <i class="bi bi-check-lg"></i>
@@ -43,12 +72,14 @@
 
                 </form>
 
-                <p class="date"><%= data.date %></p>
+                <p class="date">
+                    <%= new Date(data.date).toLocaleDateString("en-IN") %>
+                </p>
 
             </div>
 
-            <p class="priority <%= data.priority.toLowerCase() %>">
-                <%= data.priority %>
+            <p class="priority <%= (data.priority || 'Low').toLowerCase() %>">
+                <%= data.priority || "Low" %>
             </p>
 
             <div class="optb">
@@ -57,7 +88,10 @@
                     <i class="bi bi-pencil"></i>
                 </button>
 
-                <form action="/<%= data.tid %>?_method=DELETE" method="POST">
+                <form
+                    action="/<%= data._id %>?_method=DELETE"
+                    method="POST"
+                >
 
                     <button type="submit">
                         <i class="bi bi-trash3"></i>
@@ -70,6 +104,7 @@
         </div>
 
         <% }) %>
+
 
         <form action="/addtask" method="POST" id="formarea">
 
@@ -87,7 +122,7 @@
 
                 <option value="Moderate">Moderate</option>
 
-                <option value="Low">Low</option>
+                <option value="Low" selected>Low</option>
 
             </select>
 
